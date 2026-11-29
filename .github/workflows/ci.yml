@@ -1,0 +1,50 @@
+name: Maison Lumen QA - CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api-tests:
+    name: API Automated Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Start Maison Lumen API
+        run: |
+          node qa/server.js > server.log 2>&1 &
+          echo $! > server.pid
+
+      - name: Wait for API server
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:3002/products > /dev/null; then
+              echo "API server is ready."
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "API server failed to start."
+          cat server.log
+          exit 1
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Stop API server
+        if: always()
+        run: |
+          if [ -f server.pid ]; then
+            kill "$(cat server.pid)" 2>/dev/null || true
+          fi
