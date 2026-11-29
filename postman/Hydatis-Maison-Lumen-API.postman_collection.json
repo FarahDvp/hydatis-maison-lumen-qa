@@ -1,0 +1,1220 @@
+{
+  "info": {
+    "_postman_id": "05a46ed8-2a55-4eae-afb2-2405b710d23e",
+    "name": "Hydatis-Maison-Lumen-API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25027500",
+    "_collection_link": "https://go.postman.co/collection/25027500-05a46ed8-2a55-4eae-afb2-2405b710d23e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"API returns 8 products\", function () {\r",
+                  "    const products = pm.response.json();\r",
+                  "    pm.expect(products).to.have.lengthOf(8);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Every product has required fields\", function () {\r",
+                  "    const products = pm.response.json();\r",
+                  "\r",
+                  "    products.forEach(product => {\r",
+                  "        pm.expect(product).to.have.property(\"id\");\r",
+                  "        pm.expect(product).to.have.property(\"name\");\r",
+                  "        pm.expect(product).to.have.property(\"priceCents\");\r",
+                  "        pm.expect(product).to.have.property(\"stock\");\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product By ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product ID is 1\", function () {\r",
+                  "    const product = pm.response.json();\r",
+                  "    pm.expect(product.id).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product stock is restored\", function () {\r",
+                  "    const product = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(product.stock).to.eql(25);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Stock After Paid Order Cancellation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Product retrieved successfully\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product ID is correct\", function () {\r",
+                  "    const product = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(product.id).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Stock restored after paid order cancellation\", function () {\r",
+                  "    const product = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(product.stock).to.eql(25);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Carts",
+      "item": [
+        {
+          "name": "Create Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Cart created successfully\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "const cart = pm.response.json();\r",
+                  "\r",
+                  "pm.environment.set(\"cartId\", cart.id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cart By ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Cart ID matches the created cart\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "    pm.expect(cart.id).to.eql(\r",
+                  "        pm.environment.get(\"cartId\")\r",
+                  "    );\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Cart Items",
+      "item": [
+        {
+          "name": "Add Item To Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Item added successfully\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Cart contains the correct product\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.items).to.have.lengthOf(1);\r",
+                  "    pm.expect(cart.items[0].productId).to.eql(1);\r",
+                  "    pm.expect(cart.items[0].quantity).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Cart totals are calculated correctly\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.subtotalCents).to.eql(1995);\r",
+                  "    pm.expect(cart.discountCents).to.eql(0);\r",
+                  "    pm.expect(cart.shippingCents).to.eql(490);\r",
+                  "    pm.expect(cart.totalCents).to.eql(2485);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"productId\": 1,\r\n    \"quantity\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}",
+                "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Cart Item Quantity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Quantity updated successfully\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product quantity is updated\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.items[0].productId).to.eql(1);\r",
+                  "    pm.expect(cart.items[0].quantity).to.eql(3);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Cart totals are recalculated correctly\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.subtotalCents).to.eql(5985);\r",
+                  "    pm.expect(cart.discountCents).to.eql(0);\r",
+                  "    pm.expect(cart.shippingCents).to.eql(0);\r",
+                  "    pm.expect(cart.totalCents).to.eql(5985);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"quantity\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}/items/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}",
+                "items",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Item From Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Item removed successfully\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Cart is empty after removing the item\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.items).to.have.lengthOf(0);\r",
+                  "    pm.expect(cart.subtotalCents).to.eql(0);\r",
+                  "    pm.expect(cart.discountCents).to.eql(0);\r",
+                  "    pm.expect(cart.shippingCents).to.eql(0);\r",
+                  "    pm.expect(cart.totalCents).to.eql(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}/items/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}",
+                "items",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Promo Codes",
+      "item": [
+        {
+          "name": "Apply WELCOME10",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"WELCOME10 applied successfully\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"WELCOME10 is present in promo codes\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.promoCodes).to.include(\"WELCOME10\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Discount is calculated correctly\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.subtotalCents).to.eql(3990);\r",
+                  "    pm.expect(cart.discountCents).to.eql(399);\r",
+                  "    pm.expect(cart.shippingCents).to.eql(490);\r",
+                  "    pm.expect(cart.totalCents).to.eql(4081);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"code\": \"WELCOME10\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}/promo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}",
+                "promo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Apply FIVEOFF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"FIVEOFF applied successfully\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"FIVEOFF is present in promo codes\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.promoCodes).to.include(\"FIVEOFF\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Fixed discount is calculated correctly\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.subtotalCents).to.eql(3990);\r",
+                  "    pm.expect(cart.discountCents).to.eql(500);\r",
+                  "    pm.expect(cart.shippingCents).to.eql(490);\r",
+                  "    pm.expect(cart.totalCents).to.eql(3980);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"code\": \"FIVEOFF\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}/promo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}",
+                "promo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Apply FIVEOFF Below Minimum",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"FIVEOFF is rejected below minimum subtotal\", function () {\r",
+                  "    pm.response.to.have.status(422);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"code\": \"FIVEOFF\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}/promo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}",
+                "promo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Apply FREESHIP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"FREESHIP applied successfully\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"FREESHIP is present in promo codes\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "    pm.expect(cart.promoCodes).to.include(\"FREESHIP\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Shipping is free\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(cart.subtotalCents).to.eql(1598);\r",
+                  "    pm.expect(cart.discountCents).to.eql(0);\r",
+                  "    pm.expect(cart.shippingCents).to.eql(0);\r",
+                  "    pm.expect(cart.totalCents).to.eql(1598);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"code\": \"FREESHIP\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}/promo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}",
+                "promo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Apply SUMMER25",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"SUMMER25 is rejected because it has expired\", function () {\r",
+                  "    pm.response.to.have.status(422);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"code\": \"SUMMER25\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}/promo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}",
+                "promo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Apply Invalid Promo Code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Unknown promo code is rejected\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"code\": \"INVALID123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}/promo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}",
+                "promo"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 - Checkout & Orders",
+      "item": [
+        {
+          "name": "Checkout Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Checkout completed successfully\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Order has been created\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order).to.have.property(\"id\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Order has the correct status\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.status).to.eql(\"pending_payment\");\r",
+                  "});\r",
+                  "\r",
+                  "const order = pm.response.json();\r",
+                  "pm.environment.set(\"orderId\", order.id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts/{{cartId}}/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}",
+                "checkout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Order By ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Order retrieved successfully\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct order is returned\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.id).to.eql(pm.environment.get(\"orderId\"));\r",
+                  "    pm.expect(order.status).to.eql(\"pending_payment\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Order total is correct\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.totalCents).to.eql(4480);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pay Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Order payment successful\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Order status changed to paid\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.status).to.eql(\"paid\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct order was paid\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.id).to.eql(pm.environment.get(\"orderId\"));\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}/pay",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "pay"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ship Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Order shipped successfully\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Order status changed to shipped\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.status).to.eql(\"shipped\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct order was shipped\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.id).to.eql(pm.environment.get(\"orderId\"));\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}/ship",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "ship"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ship Order Before Payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Shipping before payment is rejected\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}/ship",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "ship"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Order cancelled successfully\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Order status changed to cancelled\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.status).to.eql(\"cancelled\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct order was cancelled\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.id).to.eql(pm.environment.get(\"orderId\"));\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Paid Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Paid order cancelled successfully\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Order status changed to cancelled\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.status).to.eql(\"cancelled\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct order was cancelled\", function () {\r",
+                  "    const order = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(order.id).to.eql(pm.environment.get(\"orderId\"));\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Shipped Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Cannot cancel a shipped order\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Cancellation is rejected\", function () {\r",
+                  "    const response = pm.response.json();\r",
+                  "    pm.expect(response).to.have.property(\"error\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pay Already Paid Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Cannot pay an already paid order\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Payment is rejected\", function () {\r",
+                  "    const response = pm.response.json();\r",
+                  "    pm.expect(response).to.have.property(\"error\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}/pay",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "pay"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ship Already Shipped Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Cannot ship an already shipped order\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Shipping is rejected\", function () {\r",
+                  "    const response = pm.response.json();\r",
+                  "    pm.expect(response).to.have.property(\"error\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}/ship",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "ship"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Already Cancelled Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Cannot cancel an already cancelled order\", function () {\r",
+                  "    pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Repeated cancellation is rejected\", function () {\r",
+                  "    const response = pm.response.json();\r",
+                  "    pm.expect(response).to.have.property(\"error\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 - Reset",
+      "item": [
+        {
+          "name": "Reset API",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reset",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reset"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "hydatis-qa-case-study-by-farah-dridi",
+  "version": "1.0.0",
+  "description": "QA automation tests for Maison Lumen Cart and Promo Codes API",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-concurrency=1"
+  }
+}
